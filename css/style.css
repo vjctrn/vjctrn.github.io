@@ -6,22 +6,33 @@
   --portfolio-muted: #a6adc8;
   --portfolio-accent: #88c0d0;
   --portfolio-highlight: #b4befe;
+  --portfolio-line: rgba(180, 190, 254, 0.3);
 }
 
 body {
   background: var(--portfolio-bg);
   color: var(--portfolio-text);
   font-family: "Ubuntu", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--portfolio-accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--portfolio-highlight);
+  outline-offset: 4px;
 }
 
 .navbar,
 footer {
   background: var(--portfolio-nav) !important;
-  border-color: var(--portfolio-highlight) !important;
 }
 
 .navbar {
-  border-bottom: 1px solid;
+  border-bottom: 1px solid var(--portfolio-line);
 }
 
 .navbar-brand img {
@@ -38,28 +49,43 @@ footer {
 }
 
 .hero {
-  min-height: 78vh;
-}
-
-.hero-card,
-.bento-card,
-.achievement-card,
-.activity-card {
-  background: var(--portfolio-surface);
-  border: 1px solid var(--portfolio-highlight);
-  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
+  min-height: min(78vh, 52rem);
 }
 
 .hero-card {
-  border-radius: 2rem;
-  padding: clamp(2rem, 6vw, 4rem) 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: clamp(2rem, 6vw, 4.5rem) 0;
+  border-bottom: 1px solid var(--portfolio-line);
+  text-align: left;
 }
 
 .profile-img {
-  width: 180px;
-  height: 180px;
+  width: clamp(10rem, 22vw, 15rem);
+  aspect-ratio: 1;
   object-fit: cover;
-  border: 5px solid var(--portfolio-highlight);
+  border: 3px solid var(--portfolio-accent);
+  border-radius: 50%;
+}
+
+.hero-copy {
+  max-width: 46rem;
+}
+
+.hero-card h1 {
+  margin-bottom: 1rem;
+  color: var(--portfolio-highlight);
+  font-size: clamp(2.4rem, 5vw, 4.9rem);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.hero-role {
+  margin-bottom: 1rem;
+  color: var(--portfolio-accent);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 500;
 }
 
 .hero-description,
@@ -68,113 +94,176 @@ footer {
   color: var(--portfolio-muted);
 }
 
+.hero-copy .btn-primary,
+.linkedin-btn {
+  color: var(--portfolio-text);
+  background: transparent;
+  border-color: var(--portfolio-line);
+}
+
+.hero-copy .btn-primary:hover,
+.linkedin-btn:hover,
+.hero-copy .btn-primary:focus,
+.linkedin-btn:focus {
+  color: var(--portfolio-bg);
+  background: var(--portfolio-accent);
+  border-color: var(--portfolio-accent);
+}
+
+.hero-stats {
+  row-gap: 1rem;
+}
+
 .hero-stat {
-  background: rgba(136, 192, 208, 0.1);
-  border-radius: 1rem;
-  padding: 1rem;
+  height: 100%;
+  padding: 0.4rem 1rem;
+  border-left: 2px solid var(--portfolio-accent);
 }
 
 .hero-stat h3,
 .year,
 .activity-icon,
 .activity-link,
-.tech-icon i,
-.eyebrow {
+.tech-icon i {
   color: var(--portfolio-accent);
 }
 
-.bento-card,
-.achievement-card,
-.activity-card {
-  border-radius: 1.5rem;
+.hero-stat h3 {
+  margin: 0;
+  font-size: 1.5rem;
 }
 
-.bento-card,
-.achievement-card {
-  padding: 1.5rem;
+.hero-stat p {
+  margin: 0;
+  color: var(--portfolio-muted);
+}
+
+.bento-card {
+  height: 100%;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--portfolio-line);
 }
 
 .bento-card h2,
-.achievement-card h5,
-.activity-card h2,
-.hero-card h1 {
+#achievements > h2,
+.activity-card h2 {
+  margin-bottom: 1rem;
   color: var(--portfolio-highlight);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  letter-spacing: -0.025em;
+}
+
+.bento-card li + li {
+  margin-top: 0.35rem;
 }
 
 .tech-icon {
-  min-height: 72px;
-  border: 1px solid rgba(180, 190, 254, 0.7);
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.04);
+  min-height: 4rem;
+  border: 1px solid var(--portfolio-line);
+  background: var(--portfolio-surface);
 }
 
-.tech-icon:hover,
-.activity-card:hover {
+.tech-icon:hover {
   border-color: var(--portfolio-accent);
-  transform: translateY(-4px);
 }
 
 .tech-icon i {
-  font-size: 2rem;
+  font-size: 1.8rem;
 }
 
-.linkedin-btn {
-  color: #fff;
-  background: #0a66c2;
-  border-color: #0a66c2;
+.achievement-card {
+  height: 100%;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--portfolio-line);
 }
 
-.linkedin-btn:hover,
-.linkedin-btn:focus {
-  color: #fff;
-  background: #004182;
-  border-color: #004182;
+.achievement-card .year {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.achievement-card h5 {
+  color: var(--portfolio-highlight);
+}
+
+.achievement-card p,
+.activity-card p {
+  color: var(--portfolio-muted);
 }
 
 .activity-card {
+  padding: 1.5rem;
+  border-left: 2px solid var(--portfolio-accent);
+  background: var(--portfolio-surface);
   color: var(--portfolio-text);
-  padding: 2rem;
   text-decoration: none;
+}
+
+.activity-card:hover,
+.activity-card:focus {
+  background: var(--portfolio-nav);
+  color: var(--portfolio-text);
 }
 
 .activity-card-content {
   min-width: 0;
 }
 
-.activity-qr {
-  margin-left: auto;
-  flex: 0 0 5.5rem;
-  width: 5.5rem;
-  height: 5.5rem;
-  padding: 0.35rem;
-  border: 2px solid rgba(180, 190, 254, 0.7);
-  border-radius: 0.8rem;
-  background: #fff;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
-}
-
-.activity-card:hover {
-  color: var(--portfolio-text);
+.activity-icon {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
 }
 
 .activity-card h2 {
-  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
 }
 
 .activity-link {
   display: inline-block;
+  margin-top: 1rem;
   font-weight: 500;
-  margin-top: 1.5rem;
 }
 
-.eyebrow {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+.activity-qr {
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin-left: auto;
+  padding: 0.35rem;
+  border: 1px solid var(--portfolio-line);
+  background: #fff;
+}
+
+.portfolio-back {
+  color: var(--portfolio-text);
+  background: var(--portfolio-surface);
+  border-color: var(--portfolio-line);
+}
+
+.portfolio-back:hover,
+.portfolio-back:focus {
+  color: var(--portfolio-bg);
+  background: var(--portfolio-accent);
+  border-color: var(--portfolio-accent);
+}
+
+.activities-intro {
+  max-width: 48rem;
+}
+
+.activities-intro h1 {
+  color: var(--portfolio-highlight);
+  letter-spacing: -0.04em;
 }
 
 .activities-page {
   min-height: calc(100vh - 170px);
+}
+
+footer {
+  border-top: 1px solid var(--portfolio-line);
+  color: var(--portfolio-text) !important;
 }
 
 #about,
