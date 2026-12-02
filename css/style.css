@@ -137,6 +137,21 @@ footer {
   text-decoration: none;
 }
 
+.activity-card-content {
+  min-width: 0;
+}
+
+.activity-qr {
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  padding: 0.35rem;
+  border: 2px solid rgba(180, 190, 254, 0.7);
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+}
+
 .activity-card:hover {
   color: var(--portfolio-text);
 }

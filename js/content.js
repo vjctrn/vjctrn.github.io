@@ -130,14 +130,19 @@ document.getElementById("activities-list")?.replaceChildren(
   ...activities.map(([href, icon, title, description, action]) =>
     document.createRange().createContextualFragment(`
       <div class="col-md-6">
-        <a class="activity-card d-block h-100" href="${href}"
+        <a class="activity-card d-flex align-items-center gap-3 h-100" href="${href}"
           target="_blank" rel="noopener noreferrer">
-          <i class="${icon} activity-icon" aria-hidden="true"></i>
-          <h2>${title}</h2>
-          <p class="mb-0">${description}</p>
-          <span class="activity-link">${action}
-            <i class="fa-solid fa-arrow-up-right"></i>
-          </span>
+          <div class="activity-card-content">
+            <i class="${icon} activity-icon" aria-hidden="true"></i>
+            <h2>${title}</h2>
+            <p class="mb-0">${description}</p>
+            <span class="activity-link">${action}
+              <i class="fa-solid fa-arrow-up-right"></i>
+            </span>
+          </div>
+          <img class="activity-qr" width="120" height="120" loading="lazy"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&amp;data=${encodeURIComponent(href)}"
+            alt="QR code for ${title}">
         </a>
       </div>`),
   ),
